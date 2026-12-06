@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pulleys">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#10161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADt0lEQVR4nO3dP2oUYRjH8Yl4iJSCTcAulRDIBVJ7AQvPYy3oBaxzhIBVbiDYeAkri4El4v5mJ5v59z7z+bTZnX3h/c4zkzW7Xlxe3XZwzKu1F8B2iYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9XnsBK3t8uB/46fXN3WIr2aCLHf6Z4HAQyQ5D2VEc5zXxv/1Usos4psriqT0kUv+GdI4y5jvsplSeHMvsX+ERUnZyLHZmFx4hNSfH+A0bPu+nOk6jCsYxZkefu5dzHHP7qsVxchdfsoWzHnyDSsWxzNud+3lTtc4N6WJ7NtVtyvYVmRwDWzLfqbzKiy6pzuQ4atZNqlHAgApxpDN4gc1LL1Hj4tJ8HJvdhs0ubLzm40gWm/mFLy5tx7HiBWXMy7U+PNqOg1kVjGOVOV/y4tJwHE0M7SYWmTQcx1ErnsH1hke1OJiQOIhajePotXz1wX50Ae3edrQaBwsQB5E4iNr7rGyLl/B+zavfEj2XyUEkDiJxEImDSBxEpeJY/ReZ1RcwrVJxMC1xEFWLY8XBXuya0tWLgwkVjGOVM7je2OhKxsFUasax8Hlccmx0VePofCfYFJqPY7P/Dr7ZhY3XfBzdqp9G3MjnMWdSIY4Bs/ZR+ILSKxLHwJn6+HA/+S4OH7PG2OjKxNEt+FVdvjCuSSf7eGEiJ49QqYyuWBzdiO05L5ExzypWRtfiX5+fdH1zd3IjDw/w9dYDCsbRjeujN8m9SMkyunqXlQPfCfZyNSdHr9+2+d6NKJxFr+zkOJhpC8uX0dWeHAfTjpA9ZNHbRRy9w6b6r0NH2lEcB0+3eVdvaj3XHuN4aufbP6z+DSlnEweROIjEQSQOInEQiYNIHETiINr7O6Rn+/Hx18nH/Pn67t+njDry+29vzlnQDEwOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQbShDzW9/fBlzMM+fP793Gf9/P7pzDXtm8lBJA4icRCJg2hDN6Rt2c5n4edjchCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA6ii8ur27XXwEaZHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA6iv+R1397MapV9AAAAAElFTkSuQmCC">
+<link rel="icon" href="icon-192.png">
+<title>Pulley systems – A-level Mechanics</title>
+<style>
+:root{--bg:#f4f6f9;--fg:#1d2a35;--card:#fff;--line:#d5dce4;--acc:#2f6fd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10161c;--fg:#e6edf3;--card:#18212a;--line:#2b3946;--acc:#5b9bf0}}
+:root[data-theme="dark"]{--bg:#10161c;--fg:#e6edf3;--card:#18212a;--line:#2b3946;--acc:#5b9bf0}
+*{box-sizing:border-box}body{margin:0;overscroll-behavior:none;background:var(--bg);color:var(--fg);font:14px -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+#app{max-width:1100px;margin:0 auto;padding:8px}
+.tabs,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 11px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#cv{width:100%;height:52vh;max-height:480px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px}
+.grid label{display:flex;justify-content:space-between;font-size:13px}.grid input,.row input{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.5}
+.card b{font-variant-numeric:tabular-nums}
+#sp{width:120px}
+@media (min-width:900px){#cv{height:62vh;max-height:none}}
+</style></head><body><div id="app">
+<div class="tabs" id="tabs"></div>
+<canvas id="cv"></canvas>
+<div class="row"><button id="play" class="on">▶ Play</button><button id="step">⏭ +0.1 s</button><button id="reset">↺ Reset</button>
+<label style="margin-left:auto">Speed <b id="spv">1×</b></label><input id="sp" type="range" min="0.1" max="3" step="0.1" value="1"></div>
+<div class="card grid" id="sl"></div>
+<div class="card" id="ro"></div>
+<div class="card" id="pr"></div>
+<div class="card" id="ev" style="min-height:3em"></div>
+<div class="card" style="opacity:.8">Model: light inextensible string, smooth light pulley (no rotation), particles, g = 9.8 m s⁻². Impacts use the restitution coefficient e (default 0.5); a particle comes to rest on its third impact. The string droops when slack. A slack string that goes taut jerks inelastically. Friction μ is limiting friction. When one particle lands, the string goes slack and the other moves freely under gravity (plus friction on a slope) until the string is taut again. Positive acceleration = away from the pulley (downwards / down the slope).</div>
+</div>
+<script>
+const D2R=Math.PI/180,g=9.8,B=.45,$=id=>document.getElementById(id);
+const C={
+ atwood:{n:'Two hanging',H:5,s:[['m1','m₁ (kg)',.1,5,.1,2],['m2','m₂ (kg)',.1,5,.1,1],['h','Start height (m)',.5,3,.1,2],['H','Pulley height (m)',5,14,.5,9],['e','Restitution e',0,1,.05,.5]]},
+ slope:{n:'Slope + hanging',H:3.5,s:[['m1','Hanging m₁ (kg)',.1,5,.1,2],['m2','On slope m₂ (kg)',.1,5,.1,1.5],['th','Angle θ (°)',20,75,1,35],['mu','Friction μ',0,1.5,.01,.2],['h','Start height (m)',.5,2.5,.1,2],['H','Pulley height (m)',3.5,8,.5,5],['e','Restitution e',0,1,.05,.5]]},
+ table:{n:'Table + hanging',H:5,s:[['m1','Hanging m₁ (kg)',.1,5,.1,2],['m2','On table m₂ (kg)',.1,5,.1,1.5],['mu','Friction μ',0,1.5,.01,.2],['h','Start height (m)',.5,3,.1,2],['d','Distance from edge (m)',1,6,.1,3],['H','Table height (m)',4.5,9,.5,5],['e','Restitution e',0,1,.05,.5]]},
+ wedge:{n:'Wedge',H:3.5,s:[['m1','Left m₁ (kg)',.1,5,.1,2],['m2','Right m₂ (kg)',.1,5,.1,1.5],['a','Left angle α (°)',25,75,1,35],['b','Right angle β (°)',25,75,1,55],['u1','μ₁ (left)',0,1.5,.01,0],['u2','μ₂ (right)',0,1.5,.01,0],['H','Pulley height (m)',3.5,8,.5,5],['e','Restitution e',0,1,.05,.5]]}
+};
+const val={};for(const k in C){val[k]={};C[k].s.forEach(s=>val[k][s[0]]=s[5])}
+let cur='atwood',ph=1,P=[],L=0,taut=true,t=0,ev=[],done=false,Tn=0,playing=false,speed=1,last=0,pred='';
+const sgn=x=>x>1e-9?1:x<-1e-9?-1:0;
+function tabs(){$('tabs').innerHTML='';for(const k in C){const b=document.createElement('button');b.textContent=C[k].n;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;tabs();sliders();setup()};$('tabs').appendChild(b)}}
+function sliders(){const el=$('sl');el.innerHTML='';C[cur].s.forEach(s=>{const l=document.createElement('label'),b=document.createElement('b'),i=document.createElement('input');
+ l.append(s[1]+' ',b);b.textContent=val[cur][s[0]];i.type='range';i.min=s[2];i.max=s[3];i.step=s[4];i.value=val[cur][s[0]];
+ i.oninput=()=>{val[cur][s[0]]=+i.value;b.textContent=i.value;setup()};const w=document.createElement('div');w.append(l,i);el.appendChild(w)})}
+function setup(){const v=val[cur],H=v.H;let a,b;playing=false;$('play').textContent='▶ Play';
+ if(cur==='atwood'){const d=H-v.h-B;a={m:v.m1,th:Math.PI/2,mu:0,d,dmax:H-B};b={m:v.m2,th:Math.PI/2,mu:0,d,dmax:H-B}}
+ else if(cur==='table'){const TL=Math.max(6,v.d+2);a={m:v.m1,th:Math.PI/2,mu:0,d:H-v.h-B,dmax:H-B};b={m:v.m2,th:0,mu:v.mu,d:v.d,dmax:TL-.25}}
+ else if(cur==='slope'){const th=v.th*D2R,Ls=H/Math.sin(th);a={m:v.m1,th:Math.PI/2,mu:0,d:H-v.h-B,dmax:H-B};b={m:v.m2,th,mu:v.mu,d:Ls-.25,dmax:Ls-.25}}
+ else{const al=v.a*D2R,be=v.b*D2R;a={m:v.m1,th:al,mu:v.u1,d:2,dmax:H/Math.sin(al)-.25};b={m:v.m2,th:be,mu:v.u2,d:2,dmax:H/Math.sin(be)-.25}}
+ ph=1;a.u=b.u=a.acc=b.acc=0;a.dmin=b.dmin=.3;P=[a,b];L=a.d+b.d;taut=true;t=0;ev=[];done=false;Tn=0;predict();frame()}
+function forces(x){return[x.m*g*Math.sin(x.th),x.mu*x.m*g*Math.cos(x.th)]}
+function tautA(v){const[p,q]=P,[gp,Fp]=forces(p),[gq,Fq]=forces(q),M=p.m+q.m,dr=gp-gq,F=Fp+Fq;let a;
+ if(Math.abs(v)>1e-9)a=(dr-F*sgn(v))/M;else a=Math.abs(dr)<=F?0:(dr-F*sgn(dr))/M;
+ let T;if(a===0&&Math.abs(v)<1e-9){T=Fp===0?gp:Fq===0?gq:null}else T=gp-Fp*(sgn(v)||sgn(dr))-p.m*a;return{a,T}}
+function predict(){const[p,q]=P,r=tautA(0);let s='';
+ if(r.a===0)s='Stays at rest (friction holds it).';else{const dir=r.a>0?1:-1,A=Math.abs(r.a),mover=dir>0?p:q,other=dir>0?q:p;
+  const dist=Math.min(mover.dmax-mover.d,other.d-other.dmin);
+  s=`Initial acceleration <b>${A.toFixed(2)}</b> m s⁻², tension <b>${r.T===null?'–':r.T.toFixed(2)}</b> N. Until first stop (${dist.toFixed(2)} m): speed <b>${Math.sqrt(2*A*dist).toFixed(2)}</b> m s⁻¹ after <b>${Math.sqrt(2*dist/A).toFixed(2)}</b> s.`}
+ pred='<b>Predicted (string taut):</b> '+s}
+function limits(){P.forEach((x,i)=>{
+ if(x.d>=x.dmax){const w=x.u>.02;if(w){x.imp=(x.imp||0)+1;ev.push(`t = ${t.toFixed(2)} s: m${i?'₂':'₁'} hits the ${x.th>1.5?'floor':x.th<.01?'end of table':'bottom of slope'} (impact ${x.imp}) at ${x.u.toFixed(2)} m s⁻¹`+(x.imp>=3?' – comes to rest':''))}x.d=x.dmax;x.u=w&&x.imp<3?-(val[cur].e||0)*x.u:0;if(Math.abs(x.u)<.05)x.u=0;taut=false}
+ else if(x.d<=x.dmin){x.d=x.dmin;x.u=0;done=true;ev.push(`t = ${t.toFixed(2)} s: m${i?'₂':'₁'} reaches the pulley – stopped`)}})}
+function step(dt){const w=taut;step0(dt);if(taut!==w)ph++}
+function step0(dt){const[p,q]=P;
+ if(taut){const v=p.u,r=tautA(v),a=r.a;
+  const blocked=(p.d>=p.dmax-1e-6&&a>0)||(q.d>=q.dmax-1e-6&&a<0);
+  if(!blocked&&(r.T===null||r.T>=-1e-9)){const[,Fp]=forces(p),[,Fq]=forces(q),dr=forces(p)[0]-forces(q)[0];let vn=v+a*dt;
+   if(v*vn<0&&Math.abs(dr)<=Fp+Fq)vn=0;p.u=vn;q.u=-vn;p.d+=vn*dt;q.d-=vn*dt;p.acc=a;q.acc=-a;Tn=r.T;limits();return}
+  taut=false}
+ Tn=0;for(const x of P){const[D,F]=forces(x),u=x.u;let a;
+  if(Math.abs(u)>1e-9)a=(D-F*sgn(u))/x.m;else a=Math.abs(D)<=F?0:(D-F*sgn(D))/x.m;
+  if((x.d>=x.dmax-1e-6&&a>0&&u>=0)||(x.d<=x.dmin+1e-6&&a<0&&u<=0)){x.u=0;x.acc=0;continue}
+  const un=u+a*dt;x.u=(u*un<0&&Math.abs(D)<=F)?0:un;x.d+=x.u*dt;x.acc=a}
+ limits();
+ if(p.d+q.d>=L-1e-9){const s=p.u+q.u;if(s>0){const J=s/(1/p.m+1/q.m);p.u-=J/p.m;q.u-=J/q.m;ev.push(`t = ${t.toFixed(2)} s: string jerks taut, common speed ${Math.abs(p.u).toFixed(2)} m s⁻¹`);taut=true;q.d=L-p.d}}}
+function frame(){draw();ro()}
+function ro(){const[p,q]=P;$('ro').innerHTML=`t = <b>${t.toFixed(2)}</b> s · phase <b>${ph}</b> · string <b>${taut?'taut – move together':'slack – free motion under gravity'}</b> · T = <b>${taut?(Tn===null?'–':Tn.toFixed(2)):'0.00'}</b> N<br>m₁: speed <b>${Math.abs(p.u).toFixed(2)}</b> m s⁻¹, a = <b>${p.acc.toFixed(2)}</b> · m₂: speed <b>${Math.abs(q.u).toFixed(2)}</b> m s⁻¹, a = <b>${q.acc.toFixed(2)}</b> (m s⁻²)`;
+ $('pr').innerHTML=pred;$('ev').innerHTML=ev.length?ev.slice(-5).join('<br>'):'Events (impacts, jerks) will appear here.'}
+function draw(){const cv=$('cv'),dpr=devicePixelRatio||1,w=cv.clientWidth*dpr,h=cv.clientHeight*dpr;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const x=cv.getContext('2d'),v=val[cur],H=v.H,fg=getComputedStyle(document.body).color;x.clearRect(0,0,w,h);
+ let xl,xr;if(cur==='atwood'){xl=-1.8;xr=1.8}else if(cur==='table'){xl=-Math.max(6,v.d+2)-.6;xr=1.4}else if(cur==='slope'){xl=-H/Math.tan(v.th*D2R)-.5;xr=1.4}else{xl=-H/Math.tan(v.a*D2R)-.5;xr=H/Math.tan(v.b*D2R)+.5}
+ const yb=-.3,yt=H+.9,s=Math.min((w-12*dpr)/(xr-xl),(h-8*dpr)/(yt-yb)),ox=(w-(xr-xl)*s)/2,oy=(h+(yt-yb)*s)/2,X=a=>ox+(a-xl)*s,Y=a=>oy-(a-yb)*s;
+ x.fillStyle='rgba(128,140,155,.25)';x.fillRect(0,Y(0),w,h);x.strokeStyle=fg;x.lineWidth=2*dpr;x.beginPath();x.moveTo(0,Y(0));x.lineTo(w,Y(0));x.stroke();
+ const poly=pts=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.closePath();x.fillStyle='rgba(128,140,155,.45)';x.fill();x.stroke()};
+ let pc;if(cur==='atwood')pc=[0,H];else pc=(cur==='slope'||cur==='table')?[.25,H+.25]:[0,H+.25];
+ if(cur==='slope')poly([[0,0],[0,H],[-H/Math.tan(v.th*D2R),0]]);if(cur==='table'){const TL=Math.max(6,v.d+2);poly([[-TL,H-.25],[0,H-.25],[0,H],[-TL,H]]);poly([[-.5,0],[-.3,0],[-.3,H-.25],[-.5,H-.25]]);poly([[-TL+.3,0],[-TL+.5,0],[-TL+.5,H-.25],[-TL+.3,H-.25]])}if(cur==='wedge')poly([[-H/Math.tan(v.a*D2R),0],[0,H],[H/Math.tan(v.b*D2R),0]]);
+ const col=['#3b7dd8','#e08a1e'],lab=(i,cx,cy)=>{x.fillStyle=fg;x.font=12*dpr+'px sans-serif';x.textAlign='center';x.fillText('m'+(i?'₂':'₁')+' '+P[i].m+' kg',X(cx),Y(cy)-6*dpr)};
+ const line=(a,b,c,d)=>{x.beginPath();x.moveTo(X(a),Y(b));x.lineTo(X(c),Y(d));x.stroke()};
+ const ctr=[],legs=[],sl0=L-(P[0].d+P[1].d);let sj=-1;if(sl0>.005)sj=P[0].d>=P[0].dmax-1e-3?0:P[1].d>=P[1].dmax-1e-3?1:(P[0].d>P[1].d?0:1);
+ const str=(i,a,b,c,d)=>{if(sl0<=.005){line(a,b,c,d);legs.push([a,b,c,d]);return}const ch=Math.hypot(c-a,d-b)||1,hh=Math.min(ch/2,Math.sqrt(3*ch*sl0/16));let nx=-(d-b)/ch,ny=(c-a)/ch;if(ny<0){nx=-nx;ny=-ny}if(Math.abs(ny)<.3){ny=0;nx=cur==='atwood'?(i?1:-1):1}x.beginPath();for(let k=0;k<=40;k++){const u=k/40,w=1.6*Math.max(hh,.05)*Math.sin(Math.PI*u)*Math.sin(5*Math.PI*u),qx=a+(c-a)*u+nx*w,qy=b+(d-b)*u+ny*w;k?x.lineTo(X(qx),Y(qy)):x.moveTo(X(qx),Y(qy))}x.stroke()};
+ const box=(i,cx,cy,rot)=>{x.save();x.translate(X(cx),Y(cy));x.rotate(rot);x.fillStyle=col[i];x.fillRect(-B*s/2,-B*s/2,B*s,B*s);x.restore()};
+ const hang=(i,lx)=>{const top=H-P[i].d;str(i,lx,top,lx,pc[1]);ctr[i]=[lx,top-B/2];box(i,lx,top-B/2,0);lab(i,lx,top+.1)};
+ const slp=(i,side,th)=>{const d=P[i].d,cx=side*d*Math.cos(th)-0+side*Math.sin(th)*0,cy=H-d*Math.sin(th),nx=side*Math.sin(th)*1,ny=Math.cos(th);
+  const px=side*d*Math.cos(th)+nx*B/2,py=cy+ny*B/2;str(i,px,py,pc[0],pc[1]);ctr[i]=[px,py,side,th];box(i,px,py,side*th);lab(i,px,py+B)};
+ if(cur==='atwood'){hang(0,-.3);hang(1,.3);line(0,H,0,H+.6)}
+ else if(cur==='slope'||cur==='table'){hang(0,.5);slp(1,-1,cur==='table'?0:v.th*D2R)}
+ else{slp(0,-1,v.a*D2R);slp(1,1,v.b*D2R)}
+ const ar=(c,dx,dy,cl,tx)=>{if(Math.hypot(dx,dy)<.04)return;const x0=X(c[0]),y0=Y(c[1]),x1=X(c[0]+dx),y1=Y(c[1]+dy),an=Math.atan2(y1-y0,x1-x0),hl=7*dpr;x.strokeStyle=cl;x.fillStyle=cl;x.lineWidth=2*dpr;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();x.beginPath();x.moveTo(x1,y1);x.lineTo(x1-hl*Math.cos(an-.45),y1-hl*Math.sin(an-.45));x.lineTo(x1-hl*Math.cos(an+.45),y1-hl*Math.sin(an+.45));x.closePath();x.fill();x.font='bold '+11*dpr+'px sans-serif';x.textAlign='center';x.fillText(tx,x1+9*dpr*Math.cos(an),y1+9*dpr*Math.sin(an)+4*dpr)};
+ const fk=1.3/(Math.max(P[0].m,P[1].m)*g);
+ P.forEach((p,i)=>{const c=ctr[i],th=p.th,sl=th<1.5,side=c[2]||0,gi=forces(p)[0],T=taut?Tn:0,Te=T||0,atL=p.d>=p.dmax-1e-3;
+  ar(c,0,-p.m*g*fk,'#d33','mg');
+  if(sl)ar(c,side*Math.sin(th)*p.m*g*Math.cos(th)*fk,Math.cos(th)*p.m*g*Math.cos(th)*fk,'#8a4fd0','R');
+  else if(atL){const R=p.m*g-Te-p.m*p.acc;if(R>.02)ar(c,0,R*fk,'#8a4fd0','R')}
+  if(taut&&T&&T>.02){const dr=sl?[-side*Math.cos(th),Math.sin(th)]:[0,1];ar(c,dr[0]*T*fk,dr[1]*T*fk,'#1a9a4a','T')}
+  if(sl&&p.mu>0&&T!==null&&!atL){const fr=p.m*p.acc-gi+Te;ar(c,side*Math.cos(th)*fr*fk,-Math.sin(th)*fr*fk,'#e08a1e','F')}});
+ x.strokeStyle=fg;x.lineWidth=2*dpr;x.beginPath();x.arc(X(pc[0]),Y(pc[1]),(cur==='atwood'?.3:.25)*s,0,7);x.fillStyle=getComputedStyle(document.body).backgroundColor;x.fill();x.lineWidth=2*dpr;x.stroke()}
+function loop(ts){if(playing&&!done){const dtf=Math.min(.05,(ts-last)/1000)*speed,n=Math.max(1,Math.ceil(dtf/.001));for(let i=0;i<n;i++){step(dtf/n);t+=dtf/n}}last=ts;frame();requestAnimationFrame(loop)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'⏸ Pause':'▶ Play'};
+$('reset').onclick=setup;$('step').onclick=()=>{playing=false;$('play').textContent='▶ Play';for(let i=0;i<100&&!done;i++){step(.001);t+=.001}frame()};
+$('sp').oninput=e=>{speed=+e.target.value;$('spv').textContent=speed.toFixed(1)+'×'};
+addEventListener('resize',frame);tabs();sliders();setup();requestAnimationFrame(loop);
+</script></body></html>
